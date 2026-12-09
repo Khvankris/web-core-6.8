@@ -1,0 +1,71 @@
+*,*::before,*::after{
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+body{
+    font-family: Arial, Helvetica, sans-serif;
+    line-height: 1.6;
+}
+.page{
+    width: 320px;
+    height: 597px;
+    display: flex;
+    flex-direction: column;
+}
+.navigation{
+   height: 88px;
+}
+.navigation__menu{
+    display: grid;
+    grid-template-columns: 1fr 2fr 1fr 1fr;
+}
+.navigation__icon{
+    list-style: none;
+    text-align: center;
+    padding: 10px;
+}
+.service{
+    background-color: #F8F8F8;
+    padding: 25px 0;
+    overflow: auto;
+}
+.service__title{
+    height: 40px;
+    margin: 0 10px;
+    line-height: 40px;
+}
+.service__list{
+    display: flex;
+    gap: 10px;
+    overflow: auto;
+    margin: 10px;
+}
+.service__name{
+    border: 2px solid transparent ;
+    padding: 5px;
+    height: 40px;
+    list-style: none;
+    white-space: nowrap;
+}
+.service__name :hover{
+    border: 2px solid #B8FFEC ;
+    padding: 5px 10px;
+    border-radius: 6px;
+}
+.service__name a{
+    text-decoration: none;
+    color: #7E7E82;
+    font-size: 16px;
+}
+
+.content{
+    display: grid;
+    grid-auto-rows: auto;
+}
+.content__text{
+    margin: 0 10px;
+    white-space: pre-line;
+    
+}
+
