@@ -1,106 +1,171 @@
-*,*::before,*::after{
-    box-sizing: border-box;
-    margin: 0;
-    padding: 0;
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
 }
-html,body{
-    min-height: 100%;
-}
-body{
-    font-family: Arial, Helvetica, sans-serif;
-    line-height: 1.6;
-    min-height: 100vh;
+html,
+body {
+  min-height: 100%;
 }
 
-.page{
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  line-height: 1.6;
+  min-height: 100vh;
+}
+
+.page {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.navigation {
+  height: 88px;
+  padding: 10px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+
+.navigation__menu {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.navigation__menu__burger {
+  justify-content: flex-start;
+}
+
+.navigation__menu__hidden {
+  display: none;
+}
+
+.navigation__menu__repair {
+  justify-content: flex-end;
+}
+
+.navigation__icon {
+  list-style: none;
+  text-align: center;
+  padding: 10px;
+}
+
+.service {
+  flex: 1;
+  background-color: #f8f8f8;
+  padding: 25px 0;
+  overflow: auto;
+}
+
+.service__title {
+  height: 40px;
+  line-height: 40px;
+  border-left: 4px solid #41f6d7;
+  padding: 0 10px;
+}
+
+.service__list {
+  display: flex;
+  gap: 10px;
+  overflow: auto;
+  scrollbar-width: none;
+  margin: 10px;
+}
+
+.service__name {
+  border: 2px solid transparent;
+  padding: 5px;
+  height: 40px;
+  list-style: none;
+  white-space: nowrap;
+}
+
+.service__name :hover {
+  border: 2px solid #b8ffec;
+  padding: 5px 10px;
+  border-radius: 6px;
+}
+
+.service__name a {
+  text-decoration: none;
+  color: #7e7e82;
+}
+
+.content {
+  display: grid;
+  grid-auto-rows: auto;
+  gap: 10px;
+}
+
+.content__text {
+  margin: 10px;
+}
+
+.content__paragraph {
+  font-size: 14px;
+}
+
+.content__add {
+  display: flex;
+  padding: 10px;
+  font-weight: 500;
+}
+
+.content__photo img {
+  width: 100%;
+  height: auto;
+}
+
+@media (min-width: 768px) and (max-width: 1119px) {
+  .navigation {
+    grid-template-columns: 1fr 2fr 1fr;
+  }
+
+  .navigation__menu__burger {
+    grid-column: 1/2;
+  }
+
+  .navigation__menu__hidden {
     display: flex;
-    flex-direction: column;
-    min-height: 100vh;
+    grid-column: 2/3;
+    justify-content: flex-end;
+  }
+
+  .navigation__menu__repair {
+    grid-column: 3/4;
+  }
+
+  .content {
+    grid-template-columns: 1fr 1fr;
+  }
 }
-.navigation{
-   height: 88px;
-}
-.navigation__menu{
-    display: grid;
-    grid-template-columns: 1fr 2fr 1fr 1fr;
-    height: 88px;
+
+@media (min-width: 1120px) {
+  .service {
+    position: absolute;
+  }
+
+  .navigation__menu__repair {
+    z-index: 1;
+  }
+
+  .navigation__icon__repair,
+  .navigation__icon__check {
+    display: flex;
     align-items: center;
-}
-.navigation__icon{
-    list-style: none;
-    text-align: center;
-    padding: 10px;
-}
-.service{
-    flex: 1;
-    background-color: #F8F8F8;
-    padding: 25px 0;
-    overflow: auto;
-}
-.service__title{
-    height: 40px;
-    line-height: 40px;
-    border-left: 4px solid #41F6D7;
-    padding: 0 10px;
-}
-.service__list{
-    display: flex;
     gap: 10px;
-    overflow: auto;
-    scrollbar-width: none;
-    margin: 10px;
-}
-.service__name{
-    border: 2px solid transparent ;
-    padding: 5px;
-    height: 40px;
-    list-style: none;
-    white-space: nowrap;
-}
-.service__name :hover{
-    border: 2px solid #B8FFEC ;
-    padding: 5px 10px;
-    border-radius: 6px;
-}
-.service__name a{
-    text-decoration: none;
-    color: #7E7E82;
-    font-size: 16px;
-}
+  }
+  .navigation__icon__repair::before {
+    content: "Оставить заявку";
+  }
 
-.content{
-    display: grid;
-    gap: 10px;
-}
-.content__paragraph{
-    margin: 0 10px;
-    
-}
-
-.content__add{
-    display: flex;
-    padding: 10px 10px;
-}
-.content__photo img{
-   width: 100%;
-   height: auto;
-}
-@media(min-width:320px) and (max-width:767px){
-    .content{
-        grid-auto-rows: auto;
-    }
-}
-
-@media(min-width:768px) and (max-width:1119px){
-    .content{
-        grid-template-columns: 1fr 1fr;
-        grid-template-rows: 1fr;
-    }
-}
-
-@media(min-width:1120px) {
-     .content{
-        grid-template-columns: 1fr 1fr;
-        grid-template-rows: 1fr;
-    }
+  .navigation__icon__check::before {
+    content: "Статус ремонта";
+  }
+  .content {
+    grid-template-columns: 1fr 1fr;
+  }
 }
