@@ -5,13 +5,20 @@
   margin: 0;
   padding: 0;
 }
+
+@font-face {
+  font-family: "my fonts";
+  src: url(./fonts/TTLakes-Medium.ttf);
+  font-weight: 500;
+}
+
 html,
 body {
   min-height: 100%;
 }
 
 body {
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: "my fonts";
   line-height: 1.6;
   min-height: 100vh;
 }
