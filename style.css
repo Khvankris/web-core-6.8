@@ -31,15 +31,17 @@ body {
 
 .navigation {
   height: 88px;
-  padding: 10px;
+  padding: 20px;
   display: grid;
   grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  border-bottom: 0.5px solid #41F6D7;
 }
 
 .navigation__menu {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 20px;
 }
 
 .navigation__menu__burger {
@@ -56,8 +58,10 @@ body {
 
 .navigation__icon {
   list-style: none;
-  text-align: center;
-  padding: 10px;
+}
+
+.navigation__icon__divider--hidden{
+  display: none;
 }
 
 .service {
@@ -68,10 +72,13 @@ body {
 }
 
 .service__title {
+  display: flex;
   height: 40px;
   line-height: 40px;
-  border-left: 4px solid #41f6d7;
-  padding: 0 10px;
+}
+.service__title::before{
+  content: url(./img/highlight.svg);
+  padding-right: 10px;
 }
 
 .service__list {
@@ -128,7 +135,7 @@ body {
 
 @media (min-width: 768px) and (max-width: 1119px) {
   .navigation {
-    grid-template-columns: 1fr 2fr 1fr;
+    grid-template-columns: 1fr 1fr 15%;
   }
 
   .navigation__menu__burger {
@@ -139,11 +146,16 @@ body {
     display: flex;
     grid-column: 2/3;
     justify-content: flex-end;
+    padding: 0 15px;
   }
 
   .navigation__menu__repair {
     grid-column: 3/4;
   }
+
+  .navigation__icon__divider--hidden{
+  display: block;
+}
 
   .content {
     grid-template-columns: 1fr 1fr;
@@ -153,6 +165,7 @@ body {
 @media (min-width: 1120px) {
   .service {
     position: absolute;
+    min-height: 100vh;
   }
 
   .navigation__menu__repair {
@@ -172,7 +185,12 @@ body {
   .navigation__icon__check::before {
     content: "Статус ремонта";
   }
+
+  .navigation__icon__divider{
+    display: none;
+  }
   .content {
     grid-template-columns: 1fr 1fr;
+    ;
   }
 }
